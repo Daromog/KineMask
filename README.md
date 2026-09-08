@@ -29,4 +29,4 @@ https://huggingface.co/Daromog/KineMask
 
 ## Code Comming Soon...
 
-Sorry due to coming ICLR duties for a new project, I'm late on the code release for this project, I will release it as soon as possible.
+Sorry due to coming ICLR duties for a new project, I'm late on the code release for this project, I will release it as soon as I can.
