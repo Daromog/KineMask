@@ -21,6 +21,7 @@
 1. First, clone this repository and install the dependencies:
 ```
 git clone https://github.com/Daromog/KineMask.git
+cd KineMask
 conda env create -f cogvideo.yml
 conda activate cogvideo
 ```
@@ -28,12 +29,32 @@ conda activate cogvideo
 ```
 cd diffusers
 pip install -e .
-```
-3. Download Pretrained Checkpoint from first and second stage from
-```
-https://huggingface.co/Daromog/KineMask
+cd ..
 ```
 
-## Code Comming Soon...
+## Running Inference
+
+### 1. Download the checkpoints
+
+Download the first- and second-stage checkpoints from [Hugging Face](https://huggingface.co/Daromog/KineMask). Run the following commands from the root of the `KineMask` repository:
+
+```bash
+python -m pip install --upgrade huggingface_hub
+
+hf download Daromog/KineMask \
+  --include "First_Stage_Checkpoint/*" "Second_Stage_Checkpoint/*" \
+  --local-dir checkpoints
+```
+
+This downloads both checkpoint folders (approximately 4.3 GB in total) into:
+
+```text
+checkpoints/
+├── First_Stage_Checkpoint/
+└── Second_Stage_Checkpoint/
+```
+
+You can rerun the download command; files that are already up to date will not be downloaded again. See the [Hugging Face CLI documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#download-to-a-local-folder) for details.
+
 
 Sorry due to coming ICLR duties for a new project, I'm late on the code release for this project, I will release it as soon as I can.
