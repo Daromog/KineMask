@@ -1,6 +1,6 @@
 <div align="center">
 
-# Learning to Generate Rigid Body Interactions with Video Diffusion Models
+# Learning to Generate Rigid Body Interactions<br>with Video Diffusion Models
 
 <h3><a href="https://eccv.ecva.net/">ECCV 2026</a></h3>
 
