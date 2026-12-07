@@ -34,27 +34,40 @@ cd ..
 
 ## Running Inference
 
-### 1. Download the checkpoints
+### 1. Download the inference checkpoint
 
-Download the first- and second-stage checkpoints from [Hugging Face](https://huggingface.co/Daromog/KineMask). Run the following commands from the root of the `KineMask` repository:
+**Only the second-stage checkpoint is needed for KineMask inference.** Download it from [Hugging Face](https://huggingface.co/Daromog/KineMask) by running the following commands from the root of the `KineMask` repository:
 
 ```bash
 python -m pip install --upgrade huggingface_hub
 
 hf download Daromog/KineMask \
-  --include "First_Stage_Checkpoint/*" "Second_Stage_Checkpoint/*" \
+  --include "Second_Stage_Checkpoint/*" \
   --local-dir checkpoints
 ```
 
-This downloads both checkpoint folders (approximately 4.3 GB in total) into:
+This downloads the second-stage checkpoint (approximately 2.15 GB) into:
 
 ```text
 checkpoints/
-├── First_Stage_Checkpoint/
 └── Second_Stage_Checkpoint/
+    └── controlnet-558.safetensors
 ```
 
 You can rerun the download command; files that are already up to date will not be downloaded again. See the [Hugging Face CLI documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#download-to-a-local-folder) for details.
+
+<details>
+<summary>Optional: first-stage checkpoint for training or evaluation</summary>
+
+The first-stage checkpoint is needed only to initialize second-stage training or to evaluate the first-stage ControlNet with all masks as conditioning. It is not required for KineMask inference with the second-stage checkpoint.
+
+```bash
+hf download Daromog/KineMask \
+  --include "First_Stage_Checkpoint/*" \
+  --local-dir checkpoints
+```
+
+</details>
 
 
 Sorry due to coming ICLR duties for a new project, I'm late on the code release for this project, I will release it as soon as I can.
