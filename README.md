@@ -1,6 +1,6 @@
 <div align="center">
 
-# KINEMASK
+# Learning to Generate Rigid Body Interactions with Video Diffusion Models
 
 <h3><a href="https://eccv.ecva.net/">ECCV 2026</a></h3>
 
@@ -15,7 +15,7 @@
   <a href="https://daromog.github.io/KineMask/"><img src="assets/readme/grid_2.gif" width="32%" alt="Velocity masks and generated interactions: a toaster and can, and a plant and bin"></a>
   <a href="https://daromog.github.io/KineMask/"><img src="assets/readme/grid_3.gif" width="32%" alt="Velocity masks and generated interactions: a pushed box and two burners"></a>
 </p>
-<p align="center"><a href="https://daromog.github.io/KineMask/">Watch the full-quality videos on the project page</a></p>
+
 
 ## QuickStart
 1. First, clone this repository and install the dependencies:
