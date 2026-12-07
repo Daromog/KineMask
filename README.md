@@ -59,7 +59,9 @@ You can rerun the download command; files that are already up to date will not b
 <details>
 <summary>Optional: first-stage checkpoint for training or evaluation</summary>
 
-The first-stage checkpoint is needed only to initialize second-stage training or to evaluate the first-stage ControlNet with all masks as conditioning. It is not required for KineMask inference with the second-stage checkpoint.
+The first-stage ControlNet is trained with velocity masks for every video frame. Use this checkpoint to initialize second-stage training with mask dropout, or to evaluate the first-stage model with a full sequence of velocity masks. Here, "full sequence" means masks across all frames for the initially moving objects, rather than masks for every object in the scene.
+
+The second-stage checkpoint already contains the fine-tuned ControlNet weights and supports inference using only the initial velocity mask. You do not need to load the first-stage checkpoint alongside it. The pretrained video diffusion backbone is still required. See [Section 3.2 of the paper](https://arxiv.org/html/2510.02284#S3.SS2) for the training procedure.
 
 ```bash
 hf download Daromog/KineMask \
