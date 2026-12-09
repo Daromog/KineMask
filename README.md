@@ -69,37 +69,29 @@ hf download Daromog/KineMask \
 
 </details>
 
-### 2. Configure inference
+### Hugging Face authentication
 
-Open:
-
-```text
-finetrainers/examples/_legacy/training/cogvideox/test_generations_detailed_descriptions_for_real.py
-```
-
-Replace the placeholder paths with your own paths:
-
-- `controlnet_model_path` — the downloaded `Second_Stage_Checkpoint/controlnet-558.safetensors` file.
-- `image_path` — the initial scene image.
-- `mask_path` — the velocity-mask video.
-- `output_path` — the destination for the generated video.
-
-Update `prompt` to describe your scene and the expected interaction. Create the output directory before running inference.
-
-Keep `first_mask_only=True` when using the second-stage checkpoint. The script reads the mask video, keeps its first frame, and sets subsequent mask frames to zero.
-
-The base model is `THUDM/CogVideoX-5b-I2V`. Use the modified Diffusers version provided with this repository, following the installation instructions.
-
-### 3. Run inference
-
-From the root of the KineMask repository:
+If authentication is required to download the model, set your token before running inference:
 
 ```bash
-python finetrainers/examples/_legacy/training/cogvideox/test_generations_detailed_descriptions_for_real.py
+export HF_TOKEN="your_hugging_face_token"
 ```
 
-The generated video is saved to `output_path`.
+### 2. Run inference
 
+Use the modified Diffusers version provided with this repository, following the installation instructions.
 
+From the root of the KineMask repository, run:
 
-</details>
+```bash
+python finetrainers/examples/_legacy/training/cogvideox/test_generations_detailed_descriptions_for_real.py \
+  --controlnet_model_path checkpoints/Second_Stage_Checkpoint/controlnet-558.safetensors \
+  --image_path KineMask/example/tv.png \
+  --mask_path KineMask/example/tv_velmask_right_2.3_low.mp4 \
+  --prompt "In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move to the right. It approaches the television on the right and eventually collides slightly with it. The contact causes the television on the right to shift a little from its original position. After the collision, both televisions remain next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence." \
+  --output_path /Users/david.romero/Desktop/David/PhD/PhD-Project/First_Project/KineMask/example/generated_video.mp4
+```
+
+Replace the image and mask paths with your own inputs, and update the prompt to describe your scene and expected interaction.
+
+The script uses only the first frame of the velocity-mask video and sets subsequent mask frames to zero. It creates the output directory automatically and saves the generated video to `--output_path`.
