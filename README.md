@@ -92,15 +92,20 @@ python finetrainers/examples/_legacy/training/cogvideox/test_generations_detaile
   --output_path /Users/david.romero/Desktop/David/PhD/PhD-Project/First_Project/KineMask/example/generated_video.mp4
 ```
 
-This command runs inference for the low velocity setup for the TV example. You can try the other two examples, witht the following prompts:
+This command runs inference for the low velocity setup for the TV example.
+
+<details>
+<summary>Optional: try the mid- and high-velocity TV examples</summary>
+
+Use the corresponding velocity-mask video and replace `--prompt` with one of the following prompts:
+
 - Mid Velocity: "In a dimly lit room, there is a black sofa in the background and two old televisions with blue screens placed on the floor in the foreground. The television on the left starts moving slowly to the right. It continues its motion and eventually collides slightly with the television on the right. After the collision, both televisions remain stationary next to each other in front of the sofa."
 - High Velocity: "In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move slowly to the right. It approaches the television on the right and collides slightly with it. The contact shifts the television on the right a little further to the side. After the collision, both televisions remain positioned next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence."
-
+</details>
 
 <p align="center">
   <a href="https://daromog.github.io/KineMask/assets/videos/causality_v2.mp4"><img src="assets/readme/causality_v2.gif" width="100%" alt="KineMask examples showing how initial velocity affects the generated interactions"></a>
 </p>
-<p align="center"><a href="https://daromog.github.io/KineMask/assets/videos/causality_v2.mp4">Watch the full-quality video</a></p>
 
 The script uses only the first frame of the velocity-mask video and sets subsequent mask frames to zero. It creates the output directory automatically and saves the generated video to `--output_path`. You can adapt the example to your own scene and expected interaction.
 
