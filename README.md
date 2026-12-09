@@ -129,6 +129,9 @@ hf download Daromog/Kinemask_Dataset \
   --local-dir data/KineMask_Dataset
 ```
 
+<details>
+<summary>Preprocessing</summary>
+
 The videos and velocity masks are distributed across `batch_1` and `batch_2` subfolders. Move their files directly into `videos/` and `vel_masks/`, then remove the empty batch folders:
 
 ```bash
@@ -142,6 +145,8 @@ for folder in videos vel_masks; do
   done
 done
 ```
+
+</details>
 
 The resulting structure should be:
 
