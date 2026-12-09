@@ -145,9 +145,6 @@ for folder in videos vel_masks; do
   done
 done
 ```
-
-</details>
-
 The resulting structure should be:
 
 ```text
@@ -162,11 +159,4 @@ data/KineMask_Dataset/
     └── ...
 ```
 
-Keep the ordering of `descriptions.txt` and `video_paths.txt` intact so each caption remains paired with its video.
-
-In the training launcher, set `DATA_ROOT` to the absolute path of the prepared dataset:
-
-```bash
-DATA_ROOT="/path/to/KineMask/data/KineMask_Dataset"
-MASKS_ROOT="$DATA_ROOT/vel_masks"
-```
+</details>
