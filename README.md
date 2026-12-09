@@ -109,4 +109,10 @@ Use the corresponding velocity-mask video and replace `--prompt` with one of the
 
 The script uses only the first frame of the velocity-mask video and sets subsequent mask frames to zero. It creates the output directory automatically and saves the generated video to `--output_path`. You can adapt the example to your own scene and expected interaction.
 
+## Training
+
+KineMask uses two training stages. Stage 1 trains ControlNet with full velocity-mask sequences. Stage 2 initializes from a Stage 1 checkpoint and applies random dropout to future masks.
+
+Follow the installation instructions above before training.
+
 

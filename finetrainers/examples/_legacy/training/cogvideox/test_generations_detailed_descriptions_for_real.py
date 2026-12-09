@@ -16,8 +16,8 @@ from torchvision import transforms
 import re
 import os
 
-from huggingface_hub import login
-login(token="your_token")
+#from huggingface_hub import login
+#login(token="your_token")
 
 def prepare_model(base_model_path:str,
                 controlnet_model_path:str):
@@ -104,21 +104,77 @@ def generate_video(
 
 
 if __name__ == "__main__":
-    
-    pipe=prepare_model(base_model_path="THUDM/CogVideoX-5b-I2V",
-                  controlnet_model_path="..../controlnet-558.safetensors")
+    parser = argparse.ArgumentParser(
+        description="Generate a KineMask video using a second-stage checkpoint."
+    )
+    parser.add_argument(
+        "--controlnet_model_path",
+        type=str,
+        required=True,
+        help="Path to the second-stage ControlNet checkpoint.",
+    )
+    parser.add_argument(
+        "--image_path",
+        type=str,
+        required=True,
+        help="Path to the initial scene image.",
+    )
+    parser.add_argument(
+        "--mask_path",
+        type=str,
+        required=True,
+        help="Path to the velocity-mask video. Only the first mask is used.",
+    )
+    parser.add_argument(
+        "--prompt",
+        type=str,
+        required=True,
+        help="Description of the scene and expected interaction.",
+    )
+    parser.add_argument(
+        "--output_path",
+        type=str,
+        required=True,
+        help="Destination path for the generated MP4 video.",
+    )
+    parser.add_argument(
+        "--base_model_path",
+        type=str,
+        default="THUDM/CogVideoX-5b-I2V",
+        help="Base model identifier or local model directory.",
+    )
+    parser.add_argument(
+        "--controlnet_weights",
+        type=float,
+        default=0.5,
+    )
+    parser.add_argument(
+        "--guidance_scale",
+        type=float,
+        default=7.0,
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+    )
+    args = parser.parse_args()
 
-    
-    #For evaluating single examples -----------------------------------------------------------------
-    # Use prompt 1 for low velocity, prompt 2 for mid velocity and prompt 3 for high velocity: 
-    # Prompt 1: "In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move to the right. It approaches the television on the right and eventually collides slightly with it. The contact causes the television on the right to shift a little from its original position. After the collision, both televisions remain next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence."
-    # Prompt 2: "In a dimly lit room, there is a black sofa in the background and two old televisions with blue screens placed on the floor in the foreground. The television on the left starts moving slowly to the right. It continues its motion and eventually collides slightly with the television on the right. After the collision, both televisions remain stationary next to each other in front of the sofa."
-    # Prompt 3: "In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move slowly to the right. It approaches the television on the right and collides slightly with it. The contact shifts the television on the right a little further to the side. After the collision, both televisions remain positioned next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence."
+    output_directory = os.path.dirname(os.path.abspath(args.output_path))
+    os.makedirs(output_directory, exist_ok=True)
+
+    pipe = prepare_model(
+        base_model_path=args.base_model_path,
+        controlnet_model_path=args.controlnet_model_path,
+    )
 
     generate_video(
-            pipe=pipe,
-            prompt="In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move to the right. It approaches the television on the right and eventually collides slightly with it. The contact causes the television on the right to shift a little from its original position. After the collision, both televisions remain next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence.",
-            mask_path=f"example/tv_velmask_right_2.3_low.mp4",
-            image_path=f"example/tv.png",
-            output_path=f"example/gen_tv_2.3_w0.5_gs7.0_Detailed_description.mp4"
-        )
+        pipe=pipe,
+        prompt=args.prompt,
+        mask_path=args.mask_path,
+        image_path=args.image_path,
+        controlnet_weights=args.controlnet_weights,
+        output_path=args.output_path,
+        guidance_scale=args.guidance_scale,
+        seed=args.seed,
+    )
