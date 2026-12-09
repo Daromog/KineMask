@@ -107,14 +107,18 @@ if __name__ == "__main__":
     
     pipe=prepare_model(base_model_path="THUDM/CogVideoX-5b-I2V",
                   controlnet_model_path="..../controlnet-558.safetensors")
-    
+
     
     #For evaluating single examples -----------------------------------------------------------------
-    
+    # Use prompt 1 for low velocity, prompt 2 for mid velocity and prompt 3 for high velocity: 
+    # Prompt 1: "In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move to the right. It approaches the television on the right and eventually collides slightly with it. The contact causes the television on the right to shift a little from its original position. After the collision, both televisions remain next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence."
+    # Prompt 2: "In a dimly lit room, there is a black sofa in the background and two old televisions with blue screens placed on the floor in the foreground. The television on the left starts moving slowly to the right. It continues its motion and eventually collides slightly with the television on the right. After the collision, both televisions remain stationary next to each other in front of the sofa."
+    # Prompt 3: "In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move slowly to the right. It approaches the television on the right and collides slightly with it. The contact shifts the television on the right a little further to the side. After the collision, both televisions remain positioned next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence."
+
     generate_video(
             pipe=pipe,
             prompt="In a dimly lit room, there are two televisions placed side by side in front of a couch. The television on the left begins to move to the right. It approaches the television on the right and eventually collides slightly with it. The contact causes the television on the right to shift a little from its original position. After the collision, both televisions remain next to each other in their new spots, while the couch in the background stays unchanged throughout the sequence.",
-            mask_path=f".../tv_velmask_right_2.3.mp4",
-            image_path=f".../tv.png",
-            output_path=f".../gen_tv_2.3_w0.5_gs7.0_Detailed_description.mp4"
+            mask_path=f"example/tv_velmask_right_2.3_low.mp4",
+            image_path=f"example/tv.png",
+            output_path=f"example/gen_tv_2.3_w0.5_gs7.0_Detailed_description.mp4"
         )
