@@ -36,7 +36,7 @@ cd ..
 
 ### 1. Download the inference checkpoint
 
-**Only the second-stage checkpoint is needed for KineMask inference.** Download it from [Hugging Face](https://huggingface.co/Daromog/KineMask) by running the following commands from the root of the `KineMask` repository:
+**Only the second-stage checkpoint is needed for KineMask real-world inference.** Download it from [Hugging Face](https://huggingface.co/Daromog/KineMask) by running the following commands from the root of the `KineMask` repository:
 
 ```bash
 python -m pip install --upgrade huggingface_hub
@@ -54,8 +54,6 @@ checkpoints/
     └── controlnet-558.safetensors
 ```
 
-You can rerun the download command; files that are already up to date will not be downloaded again. See the [Hugging Face CLI documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#download-to-a-local-folder) for details.
-
 <details>
 <summary>Optional: first-stage checkpoint for training or evaluation</summary>
 
@@ -68,5 +66,40 @@ hf download Daromog/KineMask \
   --include "First_Stage_Checkpoint/*" \
   --local-dir checkpoints
 ```
+
+</details>
+
+### 2. Configure inference
+
+Open:
+
+```text
+finetrainers/examples/_legacy/training/cogvideox/test_generations_detailed_descriptions_for_real.py
+```
+
+Replace the placeholder paths with your own paths:
+
+- `controlnet_model_path` — the downloaded `Second_Stage_Checkpoint/controlnet-558.safetensors` file.
+- `image_path` — the initial scene image.
+- `mask_path` — the velocity-mask video.
+- `output_path` — the destination for the generated video.
+
+Update `prompt` to describe your scene and the expected interaction. Create the output directory before running inference.
+
+Keep `first_mask_only=True` when using the second-stage checkpoint. The script reads the mask video, keeps its first frame, and sets subsequent mask frames to zero.
+
+The base model is `THUDM/CogVideoX-5b-I2V`. Use the modified Diffusers version provided with this repository, following the installation instructions.
+
+### 3. Run inference
+
+From the root of the KineMask repository:
+
+```bash
+python finetrainers/examples/_legacy/training/cogvideox/test_generations_detailed_descriptions_for_real.py
+```
+
+The generated video is saved to `output_path`.
+
+
 
 </details>
