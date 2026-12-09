@@ -70,7 +70,7 @@ hf download Daromog/KineMask \
 </details>
 
 <details>
-<summary>Optional: Hugging Face authentication</summary>
+<summary>Hugging Face authentication</summary>
 
 If authentication is required to download the model, set your token before running inference:
 
@@ -119,3 +119,49 @@ KineMask uses two training stages. Stage 1 trains ControlNet with full velocity-
 Follow the installation instructions above before training.
 
 
+### 1. Download and prepare the dataset
+
+From the root of the KineMask repository, download the dataset:
+
+```bash
+hf download Daromog/Kinemask_Dataset \
+  --repo-type dataset \
+  --local-dir data/KineMask_Dataset
+```
+
+The videos and velocity masks are distributed across `batch_1` and `batch_2` subfolders. Move their files directly into `videos/` and `vel_masks/`, then remove the empty batch folders:
+
+```bash
+for folder in videos vel_masks; do
+  for batch in batch_1 batch_2; do
+    batch_dir="data/KineMask_Dataset/$folder/$batch"
+    if [ -d "$batch_dir" ]; then
+      mv -n "$batch_dir"/* "data/KineMask_Dataset/$folder/"
+      rmdir "$batch_dir"
+    fi
+  done
+done
+```
+
+The resulting structure should be:
+
+```text
+data/KineMask_Dataset/
+├── descriptions.txt
+├── video_paths.txt
+├── videos/
+│   ├── main_0.mp4
+│   ├── main_1.mp4
+│   └── ...
+└── vel_masks/
+    └── ...
+```
+
+Keep the ordering of `descriptions.txt` and `video_paths.txt` intact so each caption remains paired with its video.
+
+In the training launcher, set `DATA_ROOT` to the absolute path of the prepared dataset:
+
+```bash
+DATA_ROOT="/path/to/KineMask/data/KineMask_Dataset"
+MASKS_ROOT="$DATA_ROOT/vel_masks"
+```
