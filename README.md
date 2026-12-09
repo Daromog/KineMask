@@ -69,13 +69,16 @@ hf download Daromog/KineMask \
 
 </details>
 
-### Hugging Face authentication
+<details>
+<summary>Optional: Hugging Face authentication</summary>
 
 If authentication is required to download the model, set your token before running inference:
 
 ```bash
 export HF_TOKEN="your_hugging_face_token"
 ```
+
+</details>
 
 ### 2. Run inference
 
