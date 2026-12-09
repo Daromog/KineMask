@@ -119,7 +119,8 @@ KineMask uses two training stages. Stage 1 trains ControlNet with full velocity-
 Follow the installation instructions above before training.
 
 
-### 1. Download and prepare the dataset
+<details>
+<summary>1. Download and prepare the dataset</summary>
 
 From the root of the KineMask repository, download the dataset:
 
@@ -158,5 +159,28 @@ data/KineMask_Dataset/
 └── vel_masks/
     └── ...
 ```
+
+</details>
+
+</details>
+
+<details>
+<summary>2. Configure training</summary>
+
+Open the training launcher:
+
+```text
+finetrainers/examples/_legacy/training/train_image_to_video_lora.sh
+```
+
+Replace the placeholder paths with paths on your machine:
+
+- `ACCELERATE_CONFIG_FILE` — the included `finetrainers/accelerate_configs/uncompiled_1.yaml`.
+- The Python script path after `accelerate launch` — your local `cogvideox_image_to_video_lora.py`.
+- `DATA_ROOT` — the prepared `data/KineMask_Dataset` directory.
+- `output_dir` — your default training output directory.
+- `--validation_images` and `--validation_masks` — your validation images and matching velocity-mask videos.
+
+The launcher defaults to GPU `0` with a single-GPU Accelerate configuration. For multiple GPUs, update both `GPU_IDS` and the Accelerate configuration. Online Weights & Biases logging is enabled by default. Configure your W&B account, or set `WANDB_MODE="offline"` in the launcher.
 
 </details>
