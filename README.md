@@ -223,3 +223,18 @@ Providing `--pretrained_controlnet_path` enables random dropout of future masks 
 Use the resulting Stage 2 checkpoints for real-world inference.
 
 </details>
+
+
+## Synthetic Data Generation
+
+We provide a Blender script in the "Simulation_Blender" folder for generating synthetic rigid-body interaction scenes. The script randomizes object geometry, placement, appearance, and initial motion, then simulates interactions using Blender’s rigid-body physics.
+
+For each scene, it exports:
+
+- `main_<index>.mp4` — the rendered RGB video.
+- `masks_<index>.mp4` — color-coded object segmentation masks.
+- `json_<index>.json` — scene metadata and per-frame motion information for the initially moving objects, including velocities and force estimates derived from their trajectories.
+
+Videos are rendered at 720 × 480 resolution and 60 FPS.
+
+Before running the script in Blender, update the texture directory paths and output locations. Adjust the loop at the end of the script to generate the desired number of scenes.
