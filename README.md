@@ -238,3 +238,8 @@ For each scene, it exports:
 Videos are rendered at 720 × 480 resolution and 60 FPS.
 
 Before running the script in Blender, update the texture directory paths and output locations. Adjust the loop at the end of the script to generate the desired number of scenes.
+
+<p align="center">
+  <a href="https://daromog.github.io/KineMask/assets/videos/simulations_first.mov"><img src="assets/readme/simulations_first.gif" width="49%" alt="Blender simulation examples, first video"></a>
+  <a href="https://daromog.github.io/KineMask/assets/videos/simulation_second.mov"><img src="assets/readme/simulation_second.gif" width="49%" alt="Blender simulation examples, second video"></a>
+</p>
