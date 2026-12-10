@@ -181,6 +181,39 @@ Replace the placeholder paths with paths on your machine:
 - `output_dir` — your default training output directory.
 - `--validation_images` and `--validation_masks` — your validation images and matching velocity-mask videos.
 
-The launcher defaults to GPU `0` with a single-GPU Accelerate configuration. For multiple GPUs, update both `GPU_IDS` and the Accelerate configuration. Online Weights & Biases logging is enabled by default. Configure your W&B account, or set `WANDB_MODE="offline"` in the launcher.
+The launcher defaults to GPU `0` with a single-GPU Accelerate configuration. For multiple GPUs, update both `GPU_IDS` and the Accelerate configuration (uncompiled_1.yaml). Online Weights & Biases logging is enabled by default. Configure your W&B account, or set `WANDB_MODE="offline"` in the launcher.
+
+</details>
+
+
+<details>
+<summary>3. Train Stage 1</summary>
+
+From the root of the KineMask repository:
+
+```bash
+bash finetrainers/examples/_legacy/training/train_image_to_video_lora.sh \
+  --output_dir outputs/stage1
+```
+
+Stage 1 uses full velocity-mask sequences during training and validation. Checkpoints are saved as `outputs/stage1/controlnet-<step>.safetensors`.
+
+
+</details>
+
+<details>
+<summary>4. Train Stage 2</summary>
+
+Initialize Stage 2 from a Stage 1 checkpoint:
+
+```bash
+bash finetrainers/examples/_legacy/training/train_image_to_video_lora.sh \
+  --pretrained_controlnet_path "outputs/stage1/controlnet-<step>.safetensors" \
+  --output_dir outputs/stage2
+```
+
+Providing `--pretrained_controlnet_path` enables random dropout of future masks during training. The initial mask is preserved, and validation uses only the initial mask.
+
+Use the resulting Stage 2 checkpoints for real-world inference.
 
 </details>

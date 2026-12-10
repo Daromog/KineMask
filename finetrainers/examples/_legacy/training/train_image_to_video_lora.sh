@@ -19,7 +19,7 @@ MAX_TRAIN_EPOCHS=("4")
 ACCELERATE_CONFIG_FILE="/path_to/finetrainers/accelerate_configs/uncompiled_1.yaml"
 
 # Absolute path to where the data is located. Make sure to have read the README for how to prepare data.
-DATA_ROOT="/path_to/OPID/Collisions_Dataset_Cube_Cylinder/KineMask_Dataset"
+DATA_ROOT="/path_to/KineMask_Dataset"
 CAPTION_COLUMN="descriptions.txt"
 VIDEO_COLUMN="video_paths.txt"
 MASKS_ROOT="$DATA_ROOT/vel_masks"
@@ -44,8 +44,8 @@ for learning_rate in "${LEARNING_RATES[@]}"; do
           --dataloader_num_workers 8 \
           --pin_memory \
           --validation_prompt \"On a tiled floor, a yellow cylinder and three cubes, one yellow, one red, and one beige, are present. The beige cube moves towards the yellow cylinder and collides with it. The beige cube continues to push the yellow cylinder slightly. The yellow cylinder remains stationary after the collision. The red cube and the yellow cube remain in their original positions throughout the sequence.:::On a brick-paved ground, there are four 3D shapes: a green cylinder, a purple cube, a gray cylinder, and a pink cylinder. The gray cylinder starts moving to the right, gradually approaching the pink cylinder. The gray cylinder continues to move until it collides with the pink cylinder. The gray cylinder then stops, and both cylinders remain stationary.:::On a checkered floor with a green marble pattern, there are four 3D shapes: a blue cube, a yellow cube, a purple cylinder, and a light blue cylinder. The blue cube moves towards the purple cylinder and the yellow cube moves towards the light blue cylinder. The blue cube collides with the purple cylinder and the yellow cube collides with the light blue cylinder, and they both come to a stop.\" \
-          --validation_images \"/path_to/OPID/Collisions_Dataset_Cube_Cylinder/initial_frames_eval/frame_14471.png:::/path_to/OPID/Collisions_Dataset_Cube_Cylinder/initial_frames_eval/frame_14472.png:::/path_to/OPID/Collisions_Dataset_Cube_Cylinder/initial_frames_eval/frame_14767.png\" \
-          --validation_masks \"/path_to/OPID/Collisions_Dataset_Cube_Cylinder/additional_masks_data/masks_14471.mp4:::/path_to/OPID/Collisions_Dataset_Cube_Cylinder/additional_masks_data/masks_14472.mp4:::/path_to/OPID/Collisions_Dataset_Cube_Cylinder/additional_masks_data/masks_14767.mp4\" \
+          --validation_images \"/path_to/initial_frames_eval/frame_14471.png:::/path_to/initial_frames_eval/frame_14472.png:::/path_to/initial_frames_eval/frame_14767.png\" \
+          --validation_masks \"/path_to/additional_masks_data/masks_14471.mp4:::/path_to/additional_masks_data/masks_14472.mp4:::/path_to/additional_masks_data/masks_14767.mp4\" \
           --validation_prompt_separator ::: \
           --num_validation_videos 1 \
           --validation_steps 62 \
