@@ -34,7 +34,8 @@ cd ..
 
 ## Running Inference
 
-### 1. Download the inference checkpoint
+<details>
+<summary>1. Download the inference checkpoint</summary>
 
 **Only the second-stage checkpoint is needed for KineMask real-world inference.** Download it from [Hugging Face](https://huggingface.co/Daromog/KineMask) by running the following commands from the root of the `KineMask` repository:
 
@@ -80,7 +81,10 @@ export HF_TOKEN="your_hugging_face_token"
 
 </details>
 
-### 2. Run inference
+</details>
+
+<details>
+<summary>2. Run inference</summary>
 
 Use the modified Diffusers version provided with this repository, following the installation instructions.
 
@@ -111,6 +115,8 @@ Use the corresponding velocity-mask video and replace `--prompt` with one of the
 </p>
 
 The script uses only the first frame of the velocity-mask video and sets subsequent mask frames to zero. It creates the output directory automatically and saves the generated video to `--output_path`. You can adapt the example to your own scene and expected interaction.
+
+</details>
 
 ## Training
 
