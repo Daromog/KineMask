@@ -243,3 +243,26 @@ Before running the script in Blender, update the texture directory paths and out
   <a href="https://daromog.github.io/KineMask/assets/videos/simulations_first.mov"><img src="assets/readme/simulations_first.gif" width="49%" alt="Blender simulation examples, first video"></a>
   <a href="https://daromog.github.io/KineMask/assets/videos/simulation_second.mov"><img src="assets/readme/simulation_second.gif" width="49%" alt="Blender simulation examples, second video"></a>
 </p>
+
+## Acknowledgments
+
+We thank the authors of the works we build upon:
+
+- [CogVideoX](https://github.com/zai-org/CogVideo)
+- [Finetrainers](https://github.com/huggingface/finetrainers)
+
+## BibTeX
+
+If you find this work useful in your research, please cite:
+
+```bibtex
+@misc{romero2026learninggeneraterigidbody,
+  title={Learning to Generate Rigid Body Interactions with Video Diffusion Models},
+  author={David Romero and Ariana Bermudez and Viacheslav Iablochnikov and Hao Li and Fabio Pizzati and Ivan Laptev},
+  year={2026},
+  eprint={2510.02284},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2510.02284},
+}
+```
