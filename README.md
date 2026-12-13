@@ -118,6 +118,86 @@ The script uses only the first frame of the velocity-mask video and sets subsequ
 
 </details>
 
+
+<details>
+<summary>3. Prepare your own scene</summary>
+
+Prepare an initial scene image and a velocity-mask video, then pass them to the inference script.
+
+<details>
+<summary>3.1. Create a binary object mask</summary>
+
+Choose your scene image and use a segmentation tool such as SAM 3 to select the object you want to move.
+
+Export a binary mask with the selected object in white and everything else in black. Keep the mask dimensions and alignment identical to the scene image.
+
+Perform segmentation separately using your preferred tool.
+
+</details>
+
+<details>
+<summary>3.2. Convert the mask into a static video</summary>
+
+Open `static_video.py` and set:
+
+- `input_image_path` to your binary mask image.
+- `output_video_path` to the destination mask video.
+
+Run the script to repeat the mask image across all frames. The provided settings produce a six-second video at 60 FPS.
+
+</details>
+
+<details>
+<summary>3.3. Set the velocity and generate the velocity-mask video</summary>
+
+Open `create_vel_masks_for_real.py`. Set the input path to the static mask video and the output path to your velocity-mask video.
+
+Set `vx`, `vy`, and `vz` using the camera convention from our synthetic training scenes:
+
+| Component | Positive values | Negative values |
+|---|---|---|
+| `vx` | Toward the camera along the ground plane | Away from the camera along the ground plane |
+| `vy` | Right | Left |
+| `vz` | Vertically upward | Vertically downward |
+
+For motion along the ground plane, set `vz = 0.0`.
+
+For example, to move an object to the right:
+
+```python
+vx = 0.0
+vy = 1.0
+vz = 0.0
+```
+
+Use values within approximately `[-1.5, 1.5]` for each component. Keep the normalization constants and channel ordering provided in the script.
+
+These velocities use the simulation coordinate system. Their apparent motion in real-world scenes depends on perspective and the model's prediction.
+
+Run the script to encode the velocity into the selected object's mask pixels.
+
+</details>
+
+<details>
+<summary>3.4. Run inference on your scene</summary>
+
+From the repository root:
+
+```bash
+python finetrainers/examples/_legacy/training/cogvideox/test_generations_detailed_descriptions_for_real.py \
+  --controlnet_model_path checkpoints/Second_Stage_Checkpoint/controlnet-558.safetensors \
+  --image_path /path/to/scene.png \
+  --mask_path /path/to/velocity_masks.mp4 \
+  --prompt "Describe your scene and expected interaction." \
+  --output_path outputs/generated_video.mp4
+```
+
+Stage 2 inference uses the first velocity-mask frame to condition the object's initial motion. The script creates the output directory automatically.
+
+</details>
+
+</details>
+
 ## Training
 
 KineMask uses two training stages. Stage 1 trains ControlNet with full velocity-mask sequences. Stage 2 initializes from a Stage 1 checkpoint and applies random dropout to future masks.
