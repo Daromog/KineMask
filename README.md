@@ -306,6 +306,14 @@ Use the resulting Stage 2 checkpoints for real-world inference.
 
 ## Synthetic Data Generation
 
+You can download our existing [dataset from Hugging Face](https://huggingface.co/datasets/Daromog/Kinemask_Dataset). Run the following command from the root of the KineMask repository:
+
+```bash
+hf download Daromog/Kinemask_Dataset \
+  --repo-type dataset \
+  --local-dir data/KineMask_Dataset
+```
+
 We provide a Blender script in the "Simulation_Blender" folder for generating synthetic rigid-body interaction scenes. The script randomizes object geometry, placement, appearance, and initial motion, then simulates interactions using Blender’s rigid-body physics.
 
 For each scene, it exports:
