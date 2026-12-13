@@ -158,9 +158,8 @@ Set `vx`, `vy`, and `vz` using the camera convention from our synthetic training
 |---|---|---|
 | `vx` | Toward the camera along the ground plane | Away from the camera along the ground plane |
 | `vy` | Right | Left |
-| `vz` | Vertically upward | Vertically downward |
 
-For motion along the ground plane, set `vz = 0.0`.
+Set `vz = 0.0`.
 
 For example, to move an object to the right:
 
@@ -174,7 +173,7 @@ Use values within approximately `[-1.5, 1.5]` for each component. Keep the norma
 
 These velocities use the simulation coordinate system. Their apparent motion in real-world scenes depends on perspective and the model's prediction.
 
-Run the script to encode the velocity into the selected object's mask pixels.
+Or you can move objects as you want in our blender simulation script and then apply the same vx, vy and vz values to the velocity-mask video.
 
 </details>
 
