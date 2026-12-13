@@ -173,7 +173,7 @@ Use values within approximately `[-1.5, 1.5]` for each component. Keep the norma
 
 These velocities use the simulation coordinate system. Their apparent motion in real-world scenes depends on perspective and the model's prediction.
 
-Or you can move objects as you want in our blender simulation script and then apply the same vx, vy and vz values to the velocity-mask video.
+Or you can move objects as you want in our blender simulation script and then apply the same vx, vy and vz values to the velocity-mask video, you can get this information in the exported json file, when you run the simulation blender script.
 
 </details>
 
